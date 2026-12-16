@@ -1,7 +1,7 @@
-"""Run several jobs concurrently on one GPU (run_langs.py's --parallel pattern).
+"""Run several jobs concurrently on one GPU.
 
-    python -m quill.train.runtime.parallel --parallel 3 --logs LOGDIR \
-        --job qwen "bash scripts/job.sh qwen" --job gemma1b "bash scripts/job.sh gemma1b"
+    python -m quill.runtime.parallel --parallel 2 --logs LOGDIR \
+        --job baseline "bash scripts/colab/job.sh baseline" --job qwen "bash scripts/colab/job.sh qwen"
 
 Each job writes LOGDIR/<name>.log; GPU utilization and memory go to LOGDIR/gpu.csv every 5 s.
 Jobs are themselves resumable, so rerunning the same launcher continues every unfinished job.

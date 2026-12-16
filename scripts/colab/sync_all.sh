@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # VM -> Mac for the whole run: each student's checkpoints, best weights and exported model (sha256-verified,
 # via sync_runs.sh), plus outputs, scores and logs every --interval seconds, until ALL_DONE/ALL_FAILED.
-#   bash scripts/colab/sync_all.sh SESSION [/content/wroot] [~/vesper-quill-runs/<date>]
+#   bash scripts/colab/sync_all.sh SESSION [/content/quill-root] [~/quill-runs/<date>]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 source "$here/lib/transport.sh"
-session="$1"; root="${2:-/content/wroot}"
-dest="${3:-$HOME/vesper-quill-runs/$(date +%Y%m%d)}"
+session="$1"; root="${2:-/content/quill-root}"
+dest="${3:-$HOME/quill-runs/$(date +%Y%m%d)}"
 interval="${INTERVAL:-300}"
 transport_init "$session"
 mkdir -p "$dest"/{preds,results,logs}

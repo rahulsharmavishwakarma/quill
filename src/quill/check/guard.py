@@ -1,4 +1,4 @@
-"""Multilingual meaning check for writer outputs (experiment copy; Vesper's real one is fidelity.rs).
+"""Multilingual meaning check for model outputs: a Python port of the Vesper app's fidelity check (fidelity.rs).
 
 check(raw, out, lang, preset) -> list of failure reasons ([] means accepted).
 - words:    Minimal must keep the exact words (case-, punctuation- and digit-separator-insensitive).

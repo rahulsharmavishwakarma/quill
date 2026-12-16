@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # Sourced by every VM script: paths and GPU settings. Override any variable in the environment.
 export CODE="${CODE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repo root: src/, scripts/, pack/
-export ROOT="${ROOT:-/content/wroot}"            # local NVMe: tokenized cache, runs, preds, results, logs
+export ROOT="${ROOT:-/content/quill-root}"            # local NVMe: tokenized cache, runs, preds, results, logs
 export SYNC="${SYNC:-}"                          # optional second copy of checkpoints, e.g. /content/drive/MyDrive/vesper-quill
 export PY="${PY:-python3}"
 export LOGS="${LOGS:-$ROOT/logs}"

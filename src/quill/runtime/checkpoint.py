@@ -3,7 +3,7 @@
 - `save()` writes `ckpt-<step>.pt` through a temporary file, fsync, then `os.replace`; keeps the
   last `keep` checkpoints plus `best.pt`; then rewrites `LATEST.json` atomically. The manifest
   lists every complete file (checkpoints, best, published artifacts) with step, sha256, size and
-  whether it is the best, so an off-VM puller (scripts/sync_runs.sh) copies only finished files
+  whether it is the best, so an off-VM puller (scripts/colab/sync_runs.sh) copies only finished files
   and verifies them. `publish()` adds final artifacts; `mark("DONE" | "FAILED")` ends the run.
 - `copy_dir` (e.g. a Google Drive mount) is an optional second copy, never the primary: the
   primary off-VM copy is the owner's machine, pulled over SSH.

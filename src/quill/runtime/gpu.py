@@ -66,8 +66,8 @@ def gpu_sampler_backend() -> str | None:
 
 
 class GpuSampler:
-    """Samples GPU utilization and memory to a CSV every `period` seconds (default 5 s; as in
-    ../eg2-probe/run_langs.py): nvidia-smi on a CUDA VM, `ioreg` on Apple silicon (MPS), where
+    """Samples GPU utilization and memory to a CSV every `period` seconds (default 5 s):
+    nvidia-smi on a CUDA VM, `ioreg` on Apple silicon (MPS), where
     memory is the GPU's in-use share of unified memory. Use as a context manager; `summary()`
     reports the result."""
 
@@ -126,12 +126,12 @@ class GpuSampler:
 # (the allocator's cached pool). Throughput was flat from 8k to 22k frames per micro-batch.
 MPS_BYTES_PER_FRAME = {"fp32": 2.15 * 2**20, "half": 1.3 * 2**20, "half_compiled": 0.85 * 2**20}
 MPS_MEMORY_SHARE = 0.5  # of the MPS memory limit; the rest: allocator pool, driver, OS, stream, CPU work
-MPS_MEM_ENV = "WRITER_MPS_MEM_GB"  # the GiB cap the run was given (scripts/eval_local.sh: MPS_MEM_GB)
+MPS_MEM_ENV = "QUILL_MPS_MEM_GB"  # the GiB cap the run was given (scripts/eval_local.sh: MPS_MEM_GB)
 
 
 def mps_memory_limit() -> int:
     """Bytes this process may allocate on MPS: torch.mps.recommended_max_memory(), lowered to
-    $WRITER_MPS_MEM_GB when set (the launcher also sets PYTORCH_MPS_HIGH_WATERMARK_RATIO to the same
+    $QUILL_MPS_MEM_GB when set (the launcher also sets PYTORCH_MPS_HIGH_WATERMARK_RATIO to the same
     cap, so the allocator raises "MPS backend out of memory" there and OomBackoff adds micro-batches)."""
     import os
 

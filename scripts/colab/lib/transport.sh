@@ -8,7 +8,7 @@
 # When SSH fails, pulls fall back to `colab download -s SESSION` and pushes to `colab upload`,
 # which need no SSH slot.
 
-WRITER_SSH_DIR="${WRITER_SSH_DIR:-$HOME/.config/vesper-quill}"
+QUILL_SSH_DIR="${QUILL_SSH_DIR:-$HOME/.config/quill}"
 COLAB_USER="${COLAB_USER:-root}"
 PYTHON="${PYTHON:-python3}"
 
@@ -17,22 +17,22 @@ transport_init() {
   if [[ "$SESSION" == "local" ]]; then
     return 0
   fi
-  mkdir -p "$WRITER_SSH_DIR"
-  chmod 700 "$WRITER_SSH_DIR"
-  SSH_CONF="$WRITER_SSH_DIR/ssh-$SESSION.conf"
-  SSH_HOST="writer-$SESSION"
+  mkdir -p "$QUILL_SSH_DIR"
+  chmod 700 "$QUILL_SSH_DIR"
+  SSH_CONF="$QUILL_SSH_DIR/ssh-$SESSION.conf"
+  SSH_HOST="quill-$SESSION"
   # %C hashes the connection; keeps the socket path short (macOS limit ~104 bytes).
   cat > "$SSH_CONF" <<CONF
 Host $SSH_HOST
   User $COLAB_USER
   ProxyCommand colab ssh --proxy-mode -s $SESSION
   ControlMaster auto
-  ControlPath $WRITER_SSH_DIR/cm-%C
+  ControlPath $QUILL_SSH_DIR/cm-%C
   ControlPersist 10m
   ServerAliveInterval 30
   ServerAliveCountMax 4
   StrictHostKeyChecking accept-new
-  UserKnownHostsFile $WRITER_SSH_DIR/known_hosts-$SESSION
+  UserKnownHostsFile $QUILL_SSH_DIR/known_hosts-$SESSION
 CONF
   SSH_CMD=(ssh -F "$SSH_CONF")
 }

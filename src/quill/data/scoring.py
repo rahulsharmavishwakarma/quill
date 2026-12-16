@@ -1,7 +1,7 @@
 """Stage 2: language ID (GlotLID v3/v4, fastText) and fluency (mean token NLL under Gemma 3 1B base) per chunk.
 
 Reads raw/chunks.jsonl; writes raw/chunks_lid.jsonl, then raw/chunks_scored.jsonl (appended as it goes, resumable).
-Usage: uv run --with fasttext-numpy2-wheel --with torch --with transformers python -m quill.data.scoring [lid|nll|all]
+Usage: uv run --group data python -m quill.data.scoring [lid|nll|all] [--commas]
 """
 
 import json

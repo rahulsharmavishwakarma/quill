@@ -1,7 +1,7 @@
 """Stage 1: candidate target chunks (1-3 sentences) from every text source, with rule-based quality filters.
 
-Sources: Sangraha Verified (Indic + English), cleaned YODAS captions, FineWeb-2 (foreign + romanised Indic).
-Writes raw/chunks.jsonl: {lang, source, doc, text}. Stage 2 (score_chunks.py) adds language ID and fluency.
+Sources: Sangraha Verified (Indic + English), cleaned YODAS captions, FineWeb-2 (foreign + romanized Indic).
+Writes raw/chunks.jsonl: {lang, source, doc, text}. Stage 2 (`quill.data.scoring`) adds language ID and fluency.
 """
 
 import collections
@@ -29,7 +29,7 @@ LANG3 = {
 }
 DANDA_LANGS = {"hi", "bn", "pa", "or"}
 CASED = {"en", "de", "es", "fr", "it", "pt", "nl", "pl", "ru"}
-ROMANISED = {"hinglish"}
+ROMANIZED = {"hinglish"}
 # Candidate chunks to collect per language (the builder samples from the survivors of scoring).
 WANT = collections.defaultdict(
     lambda: 12000,
@@ -134,7 +134,7 @@ def ok_chunk(text, lang):
             return "repeat"
         if GLUED.search(text):
             return "glued"
-        if lang in CASED or lang in ROMANISED:
+        if lang in CASED or lang in ROMANIZED:
             first = words[0].lstrip("¿¡")
             if not first or not first[0].isupper() and not first[0].isdigit():
                 return "lower-start"

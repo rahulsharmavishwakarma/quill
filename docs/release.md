@@ -7,7 +7,7 @@ A model ships as four Hugging Face repos:
 - MLX 8-bit;
 - MLX 4-bit.
 
-The dataset ships as a fifth repo. Everything is built and scored locally first, uploaded as **private**, reviewed, and only then made public.
+The dataset and the benchmark ship as two dataset repos. Everything is built and scored locally first, uploaded as **private**, reviewed, and only then made public.
 
 ## Builds
 
@@ -41,7 +41,7 @@ For Vesper Quill 0.8B:
 
 - **Near-lossless:** 8-bit (GGUF Q8_0, MLX) and Q6_K.
 - **Best small GGUF:** Q4_K_M.
-- **Weaker:** Q4_0 and MLX 4-bit lose about 0.7 F1.
+- **Weaker:** Q4_0 and MLX 4-bit lose about 0.7–0.8 F1.
 - **Not shipped:** MLX `mixed_4_6` gave nothing over plain 4-bit. DWQ was skipped: its teacher logits did not fit in a 64 GB Mac at a useful sample count.
 
 ## Upload

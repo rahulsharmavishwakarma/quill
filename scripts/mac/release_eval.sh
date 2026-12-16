@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Score every release format of a writer on this Mac against the bf16 reference, on one fixed subset.
+# Score every release format of a model on this Mac against the bf16 reference, on one fixed subset.
 #
 #   bash scripts/mac/release_eval.sh            # background: nohup, nice 10, caffeinate -i; log in $OUT/release-eval.log
 #   bash scripts/mac/release_eval.sh --status

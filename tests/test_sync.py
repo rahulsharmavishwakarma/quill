@@ -1,4 +1,4 @@
-"""scripts/sync_runs.sh against a simulated remote (SESSION=local: the remote is a local dir).
+"""scripts/colab/sync_runs.sh against a simulated remote (SESSION=local: the remote is a local dir).
 
 Runs under /bin/bash (bash 3.2 on macOS) to catch portability problems."""
 
@@ -86,7 +86,7 @@ def test_exits_on_done_after_final_pull(tmp_path):
 
 def test_ssh_config_uses_one_multiplexed_connection(tmp_path):
     script = (
-        f'source "{SCRIPTS / "lib" / "transport.sh"}"; WRITER_SSH_DIR="{tmp_path}"; '
+        f'source "{SCRIPTS / "lib" / "transport.sh"}"; QUILL_SSH_DIR="{tmp_path}"; '
         'transport_init my-session; cat "$SSH_CONF"'
     )
     out = subprocess.run([BASH, "-c", script], capture_output=True, text=True, check=True).stdout

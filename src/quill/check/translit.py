@@ -1,6 +1,6 @@
 """Match Latin technical terms in a target to their native-script spelling in the recognizer input.
 
-Indic recognizers write English technical words in the native script ("कॉन्फ़िग", "ஏபிஐ", "کنفیگ"); the writer
+Indic recognizers write English technical words in the native script ("कॉन्फ़िग", "ஏபிஐ", "کنفیگ"); the model
 must output them in Latin script ("config", "API"). The meaning check would count each such term as a changed
 word, so `latinize_input` swaps each native-script span that sounds like a Latin target term for that term
 before the check runs. Matching uses a coarse consonant skeleton built from Unicode character names, so it

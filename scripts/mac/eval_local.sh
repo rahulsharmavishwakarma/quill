@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Evaluate a writer on this Mac with Apple MPS: greedy outputs on every eval prompt, then the scores.
+# Evaluate a model on this Mac with Apple MPS: greedy outputs on every eval prompt, then the scores.
 # Evals run here, not on a rented GPU: Colab is for training only, and its runtime is released as
 # soon as the trained model is exported and copied to the Mac.
 #
@@ -13,8 +13,8 @@
 # system in $OUT/preds, so put a baseline's .jsonl there to compare.
 #
 # Settings (environment):
-#   MODEL=rahulsharmavishwakarma/vesper-quill-0.8b               a Hub id, an exported model dir, or a model.tar
-#                                        (unpacked beside it), or a Hub id such as Qwen/Qwen3.5-0.8B
+#   MODEL=rahulsharmavishwakarma/vesper-quill-0.8b               a Hub id (e.g. Qwen/Qwen3.5-0.8B), an exported model dir,
+#                                        or a model.tar (unpacked beside it)
 #   NAME=qwen                            system name: $OUT/preds/$NAME.jsonl
 #   MODE=chat                            chat (student: own template + custom-model prompt) or app
 #                                        (the shipped built-in Qwen prompt; the baseline)
@@ -39,7 +39,7 @@ if [[ "$MODEL" == *.tar ]]; then
   [ -d "$dir/model" ] || tar -xf "$MODEL" -C "$dir"
   MODEL="$dir/model"
 fi
-if [ -d "$MODEL" ]; then OUT="${OUT:-$(dirname "$MODEL")/mac-eval}"; else OUT="${OUT:-$HOME/vesper-quill-runs/mac-eval}"; fi
+if [ -d "$MODEL" ]; then OUT="${OUT:-$(dirname "$MODEL")/mac-eval}"; else OUT="${OUT:-$HOME/quill-runs/mac-eval}"; fi
 mkdir -p "$OUT"
 LOG="$OUT/eval.log"
 PID_FILE="$OUT/eval-$NAME.pid"

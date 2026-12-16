@@ -1,6 +1,6 @@
 """Build the public Vesper Quill dataset (Parquet) from the local training and eval data.
 
-    uv run --with pyarrow python -m quill.data.export OUT_DIR
+    uv run python -m quill.data.export OUT_DIR
 
 Configs and splits (each row keeps `source`, so its licence is traceable):
 - `rule`:    train / validation   pairs made from punctuated web text and captions (Sangraha, FineWeb-2, YODAS)

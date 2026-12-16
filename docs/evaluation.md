@@ -34,7 +34,7 @@ Greedy outputs on every eval prompt. It is resumable: each batch is appended, an
 ```bash
 bash scripts/mac/eval_local.sh --follow                        # MODEL (Hub id, dir or model.tar), NAME, MODE, LIMIT, SETS
 MODE=app MODEL=Qwen/Qwen3.5-0.8B NAME=baseline bash scripts/mac/eval_local.sh
-RUN=~/vesper-quill-runs/<date> bash scripts/mac/release_eval.sh      # every GGUF and MLX build on the fixed subset
+RUN=~/quill-runs/<date> bash scripts/mac/release_eval.sh      # every GGUF and MLX build on the fixed subset
 ```
 
 - **`eval_local.sh`:** runs in the background (nohup, nice 10, caffeinate) with an MPS memory cap (`MPS_MEM_GB`). It also has `--status` and `--stop`.
@@ -50,11 +50,11 @@ Estimate memory before heavy local jobs. Distillation-style quantization (mlx-lm
 
 All 12,824 held-out prompts:
 
-| Set | Base model + app prompt (fail % / punct F1) | Vesper Quill (fail % / punct F1) |
+| Set | Qwen3.5-0.8B + Vesper's built-in prompt (fail % / punct F1) | Vesper Quill (fail % / punct F1) |
 |---|---:|---:|
 | FLEURS held-out (8,749, 21 languages) | 6.8 / 9.1 | 0.3 / 78.3 |
 | Held-out web (1,127) | 6.6 / 5.9 | 0.8 / 78.1 |
 | Rule validation (2,392) | 6.6 / 41.6 | 0.8 / 82.1 |
 | Teacher validation (556) | 9.5 / 28.4 | 1.8 / 75.8 |
 
-The base model with the shipped prompt returned 83% of FLEURS inputs unchanged. Per-language and per-format results are in [models/vesper-quill-0.8b](../models/vesper-quill-0.8b/).
+The base model with Vesper's built-in prompt returned 83% of FLEURS inputs unchanged. Per-language and per-format results are in [models/vesper-quill-0.8b](../models/vesper-quill-0.8b/).

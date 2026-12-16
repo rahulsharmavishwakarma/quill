@@ -1,4 +1,4 @@
-"""Held-out test set from FLEURS dev (gold punctuated transcripts). Never used for training.
+"""Held-out test set from FLEURS dev and test (gold punctuated transcripts). Never used for training.
 
 All languages come from FLEURS dev.tsv and test.tsv (text only, CC-BY-4.0). FLEURS repeats each sentence for
 several speakers, so references are de-duplicated; dev = 50 dev.tsv sentences, test = the rest of dev.tsv + test.tsv.

@@ -9,7 +9,7 @@
 # (a save in progress) are never pulled. Keeps the last 2 checkpoints plus best.pt (--keep-all: every
 # checkpoint it pulled, e.g. for averaging or an open-weights release); logs, CSVs,
 # command.sh and DONE/FAILED are pulled best effort. Exits after a final pull once the run
-# writes DONE or FAILED. LOCAL_DEST defaults to ~/vesper-quill-runs/<run>/ (outside any repo).
+# writes DONE or FAILED. LOCAL_DEST defaults to ~/quill-runs/<run>/ (outside any repo).
 set -euo pipefail
 source "$(dirname "$0")/lib/transport.sh"
 
@@ -30,7 +30,7 @@ done
 session="$1"
 remote="${2%/}"
 run="$(basename "$remote")"
-dest="${3:-$HOME/vesper-quill-runs/$run}"
+dest="${3:-$HOME/quill-runs/$run}"
 dest="${dest%/}"
 [[ -n "$dest" && "$dest" != "/" ]] || { echo "refusing destination '$dest'" >&2; exit 2; }
 incoming="$dest/.incoming"

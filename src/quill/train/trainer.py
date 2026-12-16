@@ -1,10 +1,10 @@
-"""Full fine-tune of one writer student on the rendered pairs: resumable, memory-autotuned, OOM-safe.
+"""Full fine-tune of one student model on the rendered pairs: resumable, memory-autotuned, OOM-safe.
 
     python -m quill.train.trainer --model Qwen/Qwen3.5-0.8B --run-dir RUNS/qwen --lr 2e-5 --vram-share 0.38
 
 Rerunning the same command resumes from the newest loadable checkpoint (model, optimizer, scheduler, RNG
 and step; the batch schedule is a pure function of seed and step). Checkpoints are atomic, listed with
-their sha256 in LATEST.json for the Mac puller (scripts/sync_runs.sh), optionally mirrored to
+their sha256 in LATEST.json for the Mac puller (scripts/colab/sync_runs.sh), optionally mirrored to
 --copy-dir (Drive), written every --ckpt-minutes and on SIGTERM/SIGINT.
 
 - Batches: length-bucketed, `--batch-tokens` padded tokens per optimizer step (fixed, so the schedule
@@ -170,7 +170,9 @@ def main(argv=None):
     cfg["pack"] = config_hash({"pack": pack_meta})
     chash = config_hash(cfg)
     atomic_write_text(a.run_dir / "config.json", __import__("json").dumps({**cfg, "config_hash": chash}, indent=2))
-    atomic_write_text(a.run_dir / "command.sh", " ".join([sys.executable, "-m", "writer.train", *sys.argv[1:]]) + "\n")
+    atomic_write_text(
+        a.run_dir / "command.sh", " ".join([sys.executable, "-m", "quill.train.trainer", *sys.argv[1:]]) + "\n"
+    )
     manager = CheckpointManager(
         a.run_dir, a.copy_dir, keep=a.keep, every_steps=10**9, every_seconds=a.ckpt_minutes * 60, log=log
     )
@@ -359,7 +361,7 @@ def run(a, log, device, cache, export, cfg, chash, manager, stop):
     model.generation_config.eos_token_id = stop_ids(model, tok)
     model.save_pretrained(export)
     tok.save_pretrained(export)
-    (export / "writer-train.json").write_text(
+    (export / "quill-train.json").write_text(
         json.dumps({**cfg, "config_hash": chash, "best_val_loss": best, "steps": step}, indent=2)
     )
     tmp = a.run_dir / "model.tar.tmp"

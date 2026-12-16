@@ -18,7 +18,7 @@ from quill.check.guard import CJK_LANGS, NEG_WORDS, TABLE_NUMBER_LANGS, check, n
 NEG_ALL = set().union(*NEG_WORDS.values())
 SEED = 20261206
 INDIC = {"hi", "mr", "bn", "gu", "kn", "ml", "ta", "te", "ur", "pa", "or"}
-# Pairs per language. English is the main language; foreign and romanised slices are deliberately smaller.
+# Pairs per language. English is the main language; foreign and romanized slices are deliberately smaller.
 QUOTA = collections.defaultdict(
     lambda: 6500,
     {
@@ -39,7 +39,7 @@ QUOTA = collections.defaultdict(
 HELDOUT_PER_LANG = 60
 COMMA_TARGET = 0.75  # Indic web text has about half the commas of careful human writing (FLEURS); lift toward it
 COMMA = re.compile(r"[,،、]")
-# English source text that lost its apostrophes ("dont", "Im"); a writer must never learn this.
+# English source text that lost its apostrophes ("dont", "Im"); the model must never learn this.
 EN_NO_APOSTROPHE = re.compile(
     r"\b(?:Im|Ive|Youll|Youre|dont|cant|wont|isnt|didnt|doesnt|wasnt|arent|havent|hasnt|"
     r"couldnt|wouldnt|shouldnt|theyre|weve|Ill|Id|youve|hes|shes|thats|whats|theres)\b"
@@ -203,7 +203,7 @@ def fluency_band(chunks):
     return lambda c: band[(c["lang"], c["source"])][0] <= c["nll"] <= band[(c["lang"], c["source"])][1]
 
 
-# Source-text artifacts found by reading samples; each would teach the writer a wrong habit.
+# Source-text artifacts found by reading samples; each would teach the model a wrong habit.
 AUTO_TRANSLIT = re.compile(r"\b(?:bhee|kee|thee|hee|lie|gaee|huee|karate|saamaany|nahin|apane|usake|isake)\b", re.I)
 WEB_PREFIX = re.compile(r"^[A-Za-z][A-Za-z ]{2,30}:")
 SPLIT_NUMBER = re.compile(r"\d[.:]\s\d")

@@ -1,4 +1,4 @@
-"""Score writer outputs: meaning-check failures, punctuation F1 against gold, exact and unchanged rates.
+"""Score model outputs: meaning-check failures, punctuation F1 against gold, exact and unchanged rates.
 
     python -m quill.train.score --preds ROOT/preds --out ROOT/results [--pack pack]
 
@@ -174,7 +174,7 @@ def summary(results):
     langs = sorted({lang for res in results.values() for lang in res.get("fleurs_test", {}) if lang != "all"})
     lines += [
         "",
-        "FLEURS test by language (fail % / punct F1 / comma F1):",
+        "FLEURS held-out by language (fail % / punct F1 / comma F1):",
         "",
         "| Lang | " + " | ".join(results) + " |",
         "|---" * (len(results) + 1) + "|",

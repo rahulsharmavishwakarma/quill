@@ -1,4 +1,4 @@
-"""Greedy outputs of one writer on every eval prompt: resumable, length-batched, OOM-safe.
+"""Greedy outputs of one model on every eval prompt: resumable, length-batched, OOM-safe.
 
     python -m quill.train.generate --model RUNS/qwen/export --name qwen --out ROOT/preds          # a fine-tuned student
     python -m quill.train.generate --model Qwen/Qwen3.5-0.8B --mode app --name baseline --out ROOT/preds

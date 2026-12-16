@@ -12,7 +12,7 @@
 | mlx-8bit | 0.1 / 78.6 | 0.9 / 78.2 | 1.0 / 81.4 | 2.0 / 75.9 |
 | mlx-bf16 | 0.1 / 78.6 | 0.7 / 78.4 | 1.0 / 81.4 | 2.0 / 75.8 |
 
-FLEURS test by language (fail % / punct F1 / comma F1):
+FLEURS held-out by language (fail % / punct F1 / comma F1):
 
 | Lang | baseline | bf16-hf | gguf-BF16 | gguf-Q4_0 | gguf-Q4_K_M | gguf-Q6_K | gguf-Q8_0 | mlx-4bit-mixed46 | mlx-4bit | mlx-8bit | mlx-bf16 |
 |---|---|---|---|---|---|---|---|---|---|---|---|

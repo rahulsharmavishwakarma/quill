@@ -47,6 +47,7 @@ uv run hf download google/fleurs --repo-type dataset --include "data/*/dev.tsv" 
 uv run python -m quill.data.fleurs
 uv run python -m quill.data.lexicon
 uv run --group data python -m quill.data.chunks
+uv run hf download cis-lmu/glotlid model.bin --local-dir models/glotlid   # language-ID model for scoring
 uv run --group data python -m quill.data.scoring all
 uv run --group data python -m quill.data.scoring nll --commas
 uv run python -m quill.data.rules
@@ -92,11 +93,11 @@ uv run python -m quill.data.teacher verify
 - spoken operator words are glued into code form;
 - romanized native words appear in native-script text;
 - Minimal changes any word;
-- Written breaks the edit budget, numbers, negation or script;
+- the Balanced (`teacher_written`) version breaks the edit budget, numbers, negation or script;
 - it contains markdown;
 - a Latin identifier can't be traced to the spoken words, the term list or the `spellings`.
 
-For Indic Written outputs, `quill.check.translit` first swaps native-script spans that sound like the Latin terms in the target ("कॉन्फ़िग" → "config"), so writing tech terms in Latin isn't counted as an edit.
+For Indic Balanced outputs, `quill.check.translit` first swaps native-script spans that sound like the Latin terms in the target ("कॉन्फ़िग" → "config"), so writing tech terms in Latin isn't counted as an edit.
 
 Vesper Quill 0.8B used Qwen4-35B-A3B as the teacher. That gave 27,882 pairs: 27,326 train and 556 validation, split by dictation.
 
@@ -117,7 +118,7 @@ Vesper Quill 0.8B used Qwen4-35B-A3B as the teacher. That gave 27,882 pairs: 27,
 
 ## Eval sets (`eval/`)
 
-- **`fleurs_test.jsonl` (8,749):** FLEURS dev and test sentences, de-duplicated across speakers, minus 50 dev sentences per language that go to `fleurs_dev.jsonl` (1,050) for tuning.
+- **`fleurs_test.jsonl` (8,749; exported as the `fleurs` split):** FLEURS dev and test sentences, de-duplicated across speakers, minus 50 dev sentences per language that go to `fleurs_dev.jsonl` (1,050) for tuning.
 - **`heldout_web.jsonl` (1,127):** chunks from documents never used in training.
 
 None of these are trained on.

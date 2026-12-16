@@ -32,7 +32,7 @@ tests/                       pytest suite
 
 ## Quick start
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+. Run everything from the repo root; data and outputs go to git-ignored `raw/`, `data/`, `eval/` and `pack/`.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+. Run everything from the repo root; data and outputs go to git-ignored `raw/`, `data/`, `eval/`, `pack/` and `models/glotlid/`.
 
 ```bash
 uv sync --group dev --group train

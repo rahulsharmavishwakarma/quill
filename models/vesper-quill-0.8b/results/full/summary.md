@@ -3,7 +3,7 @@
 | baseline | 6.8 / 9.1 | 6.6 / 5.9 | 6.6 / 41.6 | 9.5 / 28.4 |
 | vesper-quill-0.8b | 0.3 / 78.3 | 0.8 / 78.1 | 0.8 / 82.1 | 1.8 / 75.8 |
 
-FLEURS test by language (fail % / punct F1 / comma F1):
+FLEURS held-out by language (fail % / punct F1 / comma F1):
 
 | Lang | baseline | vesper-quill-0.8b |
 |---|---|---|

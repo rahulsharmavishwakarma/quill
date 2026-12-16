@@ -1,4 +1,4 @@
-"""Romanised Indic web text (Hinglish etc.) from FineWeb-2 (ODC-By 1.0). Single small shards; whole files."""
+"""Romanized Indic web text (Hinglish etc.) from FineWeb-2 (ODC-By 1.0). Single small shards; whole files."""
 
 import json
 
