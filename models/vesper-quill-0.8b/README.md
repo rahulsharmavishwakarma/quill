@@ -44,7 +44,7 @@ tags:
 
 # Vesper Quill 0.8B
 
-Vesper Quill cleans up dictated text: it adds punctuation and capitalization to raw speech-recognition output in 21 languages, plus Hinglish and Tanglish typed in Latin letters. It **does not generate content**: it never answers, translates, summarizes or adds words. Part of the [Vesper](https://github.com/rahulsharmavishwakarma/vesper) dictation app, fine-tuned from [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B).
+Vesper Quill cleans up dictated text: it adds punctuation and capitalization to raw speech-recognition output in 21 languages, plus Hinglish and Tanglish typed in Latin letters. It **does not generate content**: it never answers, translates, summarizes or adds words. Part of the [Vesper](https://github.com/rahulsharmavishwakarma/vesper) dictation app, fine-tuned from [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B), and the first model in the [Quill](https://github.com/rahulsharmavishwakarma/quill) series.
 
 | | |
 |---|---|
@@ -159,12 +159,12 @@ mlx_lm.generate --model rahulsharmavishwakarma/vesper-quill-0.8b-MLX-8bit --temp
 
 ## Training
 
-Full fine-tune of Qwen3.5-0.8B (language model; vision tower frozen), loss on the answer only, 2 epochs over 144,574 conversations (1,881 steps of 65,536 tokens, learning rate 2e-5) on one A100; the checkpoint with the best validation loss is released. The data:
+Full fine-tune of Qwen3.5-0.8B (language model; vision tower frozen), loss on the answer only, 2 epochs over 144,574 training pairs (1,881 steps of 65,536 tokens, learning rate 2e-5) on one A100; the checkpoint with the best validation loss is released. The data:
 
-- **Rule-built pairs** from punctuated text in [Sangraha Verified](https://huggingface.co/datasets/ai4bharat/sangraha) (CC BY 4.0), [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) (ODC-By 1.0) and [YODAS](https://huggingface.co/datasets/espnet/yodas) manual captions (CC BY 4.0): punctuation and casing removed, numbers spoken, fillers inserted.
-- **Teacher-written dictations** (13,942) in a day-to-day and a developer setting, written by Qwen4-35B-A3B (Apache-2.0) and kept only when they pass the same meaning check used in the results.
+- **117,248 rule-built pairs** from punctuated text in [Sangraha Verified](https://huggingface.co/datasets/ai4bharat/sangraha) (CC BY 4.0), [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) (ODC-By 1.0) and [YODAS](https://huggingface.co/datasets/espnet/yodas) manual captions (CC BY 4.0): punctuation and casing removed, numbers spoken, fillers inserted.
+- **27,326 teacher-written pairs** (a Minimal and a Written version of each dictation) in a day-to-day and a developer setting, written by Qwen4-35B-A3B (Apache-2.0) and kept only when they pass the same meaning check used in the results.
 
-FLEURS (CC BY 4.0) is used only for testing. All training and test data is published as [Vesper Quill data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data). The data, training and evaluation code is in the [Quill repository](https://github.com/rahulsharmavishwakarma/quill).
+FLEURS (CC BY 4.0) is used only for testing. All training and test data is published as [Vesper Quill data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data). The data, training and evaluation code is in the [Quill repository](https://github.com/rahulsharmavishwakarma/quill); the exact recipe and the per-language and per-format scores are in its [`models/vesper-quill-0.8b`](https://github.com/rahulsharmavishwakarma/quill/tree/main/models/vesper-quill-0.8b) folder.
 
 ## Limitations
 
