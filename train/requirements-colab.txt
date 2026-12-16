@@ -1,0 +1,7 @@
+# Installed on top of Colab's CUDA torch by scripts/setup_env.sh (same versions as the Mac smoke tests).
+transformers==5.27.1
+safetensors
+huggingface_hub
+num2words
+jinja2
+numpy
