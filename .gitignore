@@ -4,7 +4,7 @@ data/
 eval/
 logs/
 models/
-train/pack/
+/pack/
 runs/
 *.tar
 *.gguf
