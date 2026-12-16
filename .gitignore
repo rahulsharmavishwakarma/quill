@@ -1,11 +1,11 @@
 # data, downloads and outputs (published separately on Hugging Face)
-raw/
-data/
-eval/
-logs/
+/raw/
+/data/
+/eval/
+/logs/
 /models/glotlid/
 /pack/
-runs/
+/runs/
 *.tar
 *.gguf
 *.safetensors
