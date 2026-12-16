@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "epochs": 2.0,
+  "lr": 2e-05,
+  "min_lr_ratio": 0.1,
+  "warmup": 50,
+  "weight_decay": 0.0,
+  "clip": 1.0,
+  "batch_tokens": 65536,
+  "max_len": 1024,
+  "seed": 0,
+  "limit": 0,
+  "val_limit": 0,
+  "pack": "e38403a44aa26309",
+  "config_hash": "ded9bdf6c985f512",
+  "best_val_loss": 0.06001058275444478,
+  "steps": 1881
+}

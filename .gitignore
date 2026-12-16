@@ -3,7 +3,7 @@ raw/
 data/
 eval/
 logs/
-models/
+/models/glotlid/
 /pack/
 runs/
 *.tar

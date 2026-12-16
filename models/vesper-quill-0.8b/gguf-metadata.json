@@ -1,0 +1,14 @@
+{
+  "general.name": "Vesper Quill 0.8B",
+  "general.basename": "vesper-quill",
+  "general.size_label": "0.8B",
+  "general.license": "apache-2.0",
+  "general.description": "Dictation clean-up: fixes punctuation and casing in 21 languages plus Hinglish and Tanglish without adding or changing words. Fine-tuned from Qwen3.5-0.8B.",
+  "general.base_models": [
+    {
+      "name": "Qwen3.5 0.8B",
+      "organization": "Qwen",
+      "repo_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+    }
+  ]
+}

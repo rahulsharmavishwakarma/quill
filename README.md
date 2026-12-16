@@ -1,82 +1,67 @@
-# Vesper Quill
+# Quill
 
-Data and training pipeline for [Vesper Quill 0.8B](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b), the small model that cleans up dictation in the [Vesper](https://github.com/rahulsharmavishwakarma/vesper) app. It adds punctuation and capitalization to raw speech-recognition text in 21 languages plus Hinglish and Tanglish, and it never adds, answers or translates anything.
+Quill is a series of small models that clean up dictation for the [Vesper](https://github.com/rahulsharmavishwakarma/vesper) app. Each one turns raw speech-recognition text into punctuated, capitalized writing in many languages without adding, answering or translating anything. This repository holds the data pipeline, training, evaluation and release tooling for every model in the series.
 
-| | |
-|---|---|
-| Model | [vesper-quill-0.8b](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b) · [GGUF](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-GGUF) · [MLX 8-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-8bit) · [MLX 4-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-4bit) |
-| Data | [vesper-quill-data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data): 144k training pairs, 11k test |
-| Result | FLEURS held-out, 21 languages: meaning-check failures 6.8% → 0.3%, punctuation F1 9 → 78 against the base model with Vesper's earlier prompt |
+| Model | Base | Languages | Result | Links |
+|---|---|---|---|---|
+| **Vesper Quill 0.8B** | Qwen3.5-0.8B | 21 + Hinglish, Tanglish | FLEURS held-out: meaning-check failures 6.8% → 0.3%, punctuation F1 9 → 78 | [model](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b) · [GGUF](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-GGUF) · [MLX 8-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-8bit) · [MLX 4-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-4bit) · [data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data) · [details](models/vesper-quill-0.8b/) |
 
 ## How it works
 
-1. **Rule pairs:** take well-punctuated text (Sangraha, FineWeb-2, YODAS captions), filter it, and turn each sentence back into dictation by removing punctuation and casing, speaking the numbers and adding fillers.
-2. **Teacher pairs:** a larger model (Qwen4-35B-A3B) writes realistic dictations with a clean version, in a developer and an everyday setting. Only items that pass the meaning check are kept.
-3. **Meaning check** (`guard.py`): the gate for all data and the main test metric. Minimal output must keep every word; Balanced output stays within an edit budget and keeps numbers, negation and script.
-4. **Training:** full fine-tune of Qwen3.5-0.8B on a Colab GPU over SSH. Loss is on the answer only. Runs are resumable and checkpoints are synced to your machine.
-5. **Evaluation:** greedy outputs on the held-out sets, then meaning-check failures and punctuation F1. It runs on a Mac (MPS, MLX or llama.cpp) or a GPU.
+1. **Rule pairs:** well-punctuated text (Sangraha, FineWeb-2, YODAS captions) is filtered, then turned back into dictation: punctuation and casing removed, numbers spoken, fillers added.
+2. **Teacher pairs:** a larger model writes realistic dictations with clean versions. Only items that pass the meaning check are kept.
+3. **Meaning check** (`quill.check.guard`): the gate for all data and the main test metric. It checks that words, numbers, negation and script are preserved.
+4. **Training:** a full fine-tune with loss on the answer only, on a rented GPU over SSH. Runs are resumable and verified copies are synced to your machine.
+5. **Evaluation and release:** scored locally (MPS, MLX, llama.cpp), then built as GGUF and MLX and published.
 
 ## Layout
 
-| Path | What |
-|---|---|
-| `fetch_sangraha.py`, `fetch_foreign.py`, `fetch_romanized.py`, `fetch_yodas_text.py`, `yodas_filter.py` | Download the source text into `raw/` |
-| `collect_chunks.py`, `score_chunks.py`, `build_rule_data.py` | Rule pairs into `data/rule/`, plus the held-out web set |
-| `build_eval.py` | FLEURS held-out set into `eval/` (reads the FLEURS `dev.tsv`/`test.tsv` text) |
-| `gen_teacher.py`, `lexicon.py`, `translit.py` | Teacher pairs into `data/teacher/` (plan, run against any OpenAI-compatible server, verify, top-up) |
-| `guard.py` | Meaning check (`python guard.py` runs its self-tests) |
-| `prompts.py`, `prompts.json` | The app's exact prompts (refresh with `python prompts.py --refresh /path/to/vesper/crates`) |
-| `build_release_dataset.py` | The published Parquet dataset |
-| `train/writer/` | Pack, tokenize, train, generate (transformers, MLX, llama.cpp backends) and score |
-| `train/scripts/` | Colab over SSH: push, setup, launch, status, sync, stop; Mac: `eval_local.sh`, `release_eval.sh` |
-| `train/tests/` | Loss and stop-token tests |
-
-## Run it
-
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+.
-
-**Data** (or download it ready-made from the dataset repo):
-
-```bash
-uv run python fetch_sangraha.py; uv run python fetch_foreign.py; uv run python fetch_romanized.py; uv run python fetch_yodas_text.py
-uv run python yodas_filter.py $(ls raw/yodas/data)
-uv run hf download google/fleurs --repo-type dataset --include "data/*/dev.tsv" "data/*/test.tsv" --local-dir raw/fleurs   # text only
-uv run python build_eval.py
-uv run --group data python collect_chunks.py
-uv run --group data python score_chunks.py all && uv run --group data python score_chunks.py nll --commas
-uv run python build_rule_data.py
-
-uv run python gen_teacher.py plan
-TEACHER_API_KEY=... uv run python gen_teacher.py run --url https://<endpoint>/v1 --model <name> --workers 8   # resumable
-uv run python gen_teacher.py verify
+```
+src/quill/
+  prompts.py, prompts.json   the Vesper app's exact prompts
+  check/                     meaning check (guard), transliteration alignment (translit)
+  data/                      sources/ (downloads), chunks, scoring, rules, fleurs, lexicon, teacher, export
+  train/                     pack, data, trainer, generate, score
+  runtime/                   checkpoints, batching, GPU sampling, parallel jobs (from IndicEAR)
+scripts/colab/               GPU VM over SSH: push, setup, launch, jobs, status, sync, stop
+scripts/mac/                 local evaluation: eval_local, release_eval
+models/<name>/               one folder per model: card, training recipe, results
+docs/                        data, training, evaluation, release
+tests/                       pytest suite
 ```
 
-`gen_teacher.py run` works with vLLM, llama.cpp or LM Studio servers. Use `--no-template-kwargs --reasoning-none` for LM Studio. The key comes from `TEACHER_API_KEY` or `~/.config/vesper-teacher.key` and is never printed.
+## Quick start
 
-**Pack and train** (Colab GPU over SSH with the [colab CLI](https://github.com/googlecolab/google-colab-cli)):
-
-```bash
-cd train
-uv run python -m writer.pack                                        # train/pack/: chat-formatted train, val, eval
-colab new --gpu A100 -s writer && bash scripts/push.sh writer      # code + pack to the VM (HF token copied, never printed)
-bash scripts/colab_ssh.sh writer 'bash /content/writer/scripts/launch.sh setup /content/writer/scripts/setup_env.sh'
-bash scripts/colab_ssh.sh writer 'JOBS="baseline qwen" bash /content/writer/scripts/launch.sh all /content/writer/scripts/run_all.sh'
-RUNS=qwen bash scripts/sync_all.sh writer                           # checkpoints, best weights, model.tar to ~/vesper-quill-runs/
-colab stop -s writer                                                # release the GPU as soon as the model is copied
-```
-
-A rerun of the same command resumes from the last checkpoint. SIGTERM saves a checkpoint first.
-
-**Evaluate on a Mac:**
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+. Run everything from the repo root; data and outputs go to git-ignored `raw/`, `data/`, `eval/` and `pack/`.
 
 ```bash
-bash train/scripts/eval_local.sh --follow                           # MPS, all 12,824 prompts, then scores
-LIMIT=10 bash train/scripts/eval_local.sh                           # quick check
-RUN=~/vesper-quill-runs/<date> bash train/scripts/release_eval.sh   # every GGUF and MLX build on a fixed subset
+uv sync --group dev --group train
+uv run pre-commit install                    # lint, format, secrets and shell checks on commit; tests on push
+
+uv run python -m quill.check.guard           # meaning-check self-tests
+uv run python -m pytest                      # test suite (add -m slow for the model-download test)
 ```
 
-**Tests:** `uv run --group dev pytest train/tests` and `uv run python guard.py`.
+- **Data:** see [docs/data.md](docs/data.md), or download the ready-made [dataset](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data).
+- **Training:** see [docs/training.md](docs/training.md).
+- **Evaluation:** see [docs/evaluation.md](docs/evaluation.md).
+- **Release:** see [docs/release.md](docs/release.md).
+
+Evaluate the released model on a Mac:
+
+```bash
+bash scripts/mac/eval_local.sh --follow      # MODEL defaults to rahulsharmavishwakarma/vesper-quill-0.8b
+```
+
+## Development
+
+- `uv run pre-commit run --all-files` runs every check:
+  - ruff (lint and format), shellcheck and gitleaks;
+  - file hygiene and the uv lock check;
+  - the meaning-check self-tests.
+- CI runs the same checks and the tests on Python 3.12 and 3.13.
+- Add a model to the series with a new `models/<name>/` folder (card, `recipe.json`, `results/`) and a row in the table above.
 
 ## Licence
 
-Code: Apache-2.0 (see `LICENSE`). The data has the licences of its sources; see the [dataset card](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data). The runtime helpers in `train/writer/runtime/` come from [IndicEAR](https://github.com/rahulsharmavishwakarma/indicear), also Apache-2.0.
+The code is Apache-2.0 (`LICENSE`). The runtime helpers in `src/quill/runtime/` come from [IndicEAR](https://github.com/rahulsharmavishwakarma/indicear), also Apache-2.0. Each dataset row keeps the licence of its source; see the [dataset card](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data). Models follow their base model's licence (Apache-2.0 for Vesper Quill 0.8B).
