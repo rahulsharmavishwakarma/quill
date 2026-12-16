@@ -42,6 +42,10 @@ RUN=~/vesper-quill-runs/<date> bash scripts/mac/release_eval.sh      # every GGU
 
 Estimate memory before heavy local jobs. Distillation-style quantization (mlx-lm DWQ), for example, stores teacher logits per sample: about 250 MB per 512-token sample with Qwen3.5's 248k vocabulary.
 
+## Benchmark
+
+`python -m quill.bench OUT --pack pack --system NAME=preds.jsonl[:subset] ...` builds [Vesper Quill Bench](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-bench): every system's output on identical prompts, the per-output meaning-check verdict and reasons, punctuation counts, and scores per set and language.
+
 ## Vesper Quill 0.8B
 
 All 12,824 held-out prompts:
