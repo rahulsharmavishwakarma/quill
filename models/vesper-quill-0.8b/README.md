@@ -71,7 +71,7 @@ Raw transcripts in, model output out (greedy; Minimal mode unless noted).
 
 ## Results
 
-12,824 held-out prompts in four sets, none used in training ([Vesper Quill data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data), `eval` config and validation splits). **Fail** is the share of outputs a strict meaning check rejects (a word added, dropped or changed beyond the mode's allowance, a number or negation changed, or the script changed); lower is better. **Punct F1** compares the punctuation after each word with the human reference (0–100, higher is better). The baseline is the same Qwen3.5-0.8B with Vesper's earlier hand-written prompt.
+Every output and its verdict is in [Vesper Quill Bench](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-bench). 12,824 held-out prompts in four sets, none used in training ([Vesper Quill data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data), `eval` config and validation splits). **Fail** is the share of outputs a strict meaning check rejects (a word added, dropped or changed beyond the mode's allowance, a number or negation changed, or the script changed); lower is better. **Punct F1** compares the punctuation after each word with the human reference (0–100, higher is better). The baseline is the same Qwen3.5-0.8B with Vesper's earlier hand-written prompt.
 
 | Test set | Baseline fail % / punct F1 | Vesper Quill fail % / punct F1 |
 |---|---:|---:|

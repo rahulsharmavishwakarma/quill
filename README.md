@@ -4,7 +4,7 @@ Quill is a series of small models that clean up dictation for the [Vesper](https
 
 | Model | Base | Languages | Result | Links |
 |---|---|---|---|---|
-| **Vesper Quill 0.8B** | Qwen3.5-0.8B | 21 + Hinglish, Tanglish | FLEURS held-out: meaning-check failures 6.8% → 0.3%, punctuation F1 9 → 78 | [model](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b) · [GGUF](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-GGUF) · [MLX 8-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-8bit) · [MLX 4-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-4bit) · [data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data) · [details](models/vesper-quill-0.8b/) |
+| **Vesper Quill 0.8B** | Qwen3.5-0.8B | 21 + Hinglish, Tanglish | FLEURS held-out: meaning-check failures 6.8% → 0.3%, punctuation F1 9 → 78 | [model](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b) · [GGUF](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-GGUF) · [MLX 8-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-8bit) · [MLX 4-bit](https://huggingface.co/rahulsharmavishwakarma/vesper-quill-0.8b-MLX-4bit) · [data](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-data) · [bench](https://huggingface.co/datasets/rahulsharmavishwakarma/vesper-quill-bench) · [details](models/vesper-quill-0.8b/) |
 
 ## How it works
 
