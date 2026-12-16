@@ -1,0 +1,17 @@
+# data, downloads and outputs (published separately on Hugging Face)
+raw/
+data/
+eval/
+logs/
+models/
+train/pack/
+runs/
+*.tar
+*.gguf
+*.safetensors
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
